@@ -93,6 +93,7 @@ class ScriptTranslator : public Translator,
   bool always_show_comments_ = false;
   bool enable_correction_ = false;
   bool enable_word_completion_ = false;
+  map<char, set<char>> xlit_reverse_;
   the<Projection> canonicalizer_;
   an<FuzzySpellingProjection> fuzzy_projection_;
   the<Corrector> corrector_;

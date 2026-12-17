@@ -430,6 +430,9 @@ ScriptTranslator::ScriptTranslator(const Ticket& ticket)
         canonicalizer_ = std::move(canonicalizer);
       }
     }
+    // The schema stays fixed for this translator. Cache its reverse algebra
+    // mapping for input-tab lookups and literal-label checks.
+    xlit_reverse_ = ParseAlgebraReverseMapping(config);
     // Reuse the complete deployed algebra, including transformations before
     // derive/fuzz and removal of derived branches by subsequent rules.
     if (auto algebra = config->GetList("speller/algebra")) {
@@ -681,8 +684,7 @@ bool ScriptTranslator::UseLiteralTabLabels(const string& input,
   if (position >= input.size() || input[position] < '0' ||
       input[position] > '9')
     return false;
-  const auto mapping = ParseAlgebraReverseMapping(engine_->schema()->config());
-  return mapping.count(input[position]) != 0;
+  return xlit_reverse_.count(input[position]) != 0;
 }
 
 void ScriptTranslator::CollectSyllableTabs(size_t start_pos,
@@ -708,14 +710,9 @@ void ScriptTranslator::CollectSyllableTabs(size_t start_pos,
       !std::isdigit(static_cast<unsigned char>(input[syllable_pos])))
     return;
 
-  // Parse xlit algebra rules to build reverse mapping: target_char →
-  // source_chars E.g.
-  // xlit/ABCDEFGHIJKLMNOPQRSTUVWXYZ/22233344455566677778889999/
-  //   → '6' maps to {m, n, o}
-  map<char, set<char>> xlit_reverse;
-  if (engine_ && engine_->schema() && engine_->schema()->config()) {
-    xlit_reverse = ParseAlgebraReverseMapping(engine_->schema()->config());
-  }
+  // The schema is fixed for this translator instance. Reuse its precomputed
+  // reverse map instead of reparsing speller/algebra on every input snapshot.
+  const auto& xlit_reverse = xlit_reverse_;
 
   vector<Context::TabConstraint> constraints;
   if (auto* ctx = engine_->context()) {
