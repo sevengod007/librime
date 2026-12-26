@@ -8,8 +8,9 @@
 #define RIME_CONTEXT_H_
 
 #include <cstdint>
-#include <rime/common.h>
+
 #include <rime/commit_history.h>
+#include <rime/common.h>
 #include <rime/composition.h>
 
 namespace rime {

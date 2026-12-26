@@ -8,7 +8,9 @@
 #include <algorithm>
 #include <queue>
 #include <string_view>
+
 #include <boost/range/adaptor/reversed.hpp>
+
 #include <rime/algo/syllabifier.h>
 #include <rime/dict/corrector.h>
 #include <rime/dict/prism.h>
@@ -63,7 +65,7 @@ int Syllabifier::BuildSyllableGraph(const string& input,
     size_t current_pos = vertex.first;
 
     // record a visit to the vertex
-    if (graph->vertices.find(current_pos) == graph->vertices.end()) {
+    if (!graph->vertices.contains(current_pos)) {
       graph->vertices.insert(vertex);  // preferred spelling type comes first
     } else {
       //      graph->vertices[current_pos] =
@@ -199,13 +201,13 @@ int Syllabifier::BuildSyllableGraph(const string& input,
     SpellingType last_type =
         (std::max)(graph->vertices[farthest], kFuzzySpelling);
     for (int i = farthest - 1; i >= 0; --i) {
-      if (graph->vertices.find(i) == graph->vertices.end())
+      if (!graph->vertices.contains(i))
         continue;
       // remove stale edges
       for (auto j = graph->edges[i].begin(); j != graph->edges[i].end();) {
         if (good.find(j->first) == good.end()) {
           // not connected
-          graph->edges[i].erase(j++);
+          j = graph->edges[i].erase(j);
           continue;
         }
         // remove disqualified syllables (eg. matching abbreviated spellings)
@@ -217,14 +219,14 @@ int Syllabifier::BuildSyllableGraph(const string& input,
             continue;  // Don't care correction edges
           }
           if (k->second.type > last_type) {
-            j->second.erase(k++);
+            k = j->second.erase(k);
           } else {
             edge_type = std::min(k->second.type, edge_type);
             ++k;
           }
         }
         if (j->second.empty()) {
-          graph->edges[i].erase(j++);
+          j = graph->edges[i].erase(j);
         } else {
           if (edge_type < kAbbreviation)
             CheckOverlappedSpellings(graph, i, j->first);
@@ -296,7 +298,7 @@ int Syllabifier::BuildSyllableGraph(const string& input,
 void Syllabifier::CheckOverlappedSpellings(SyllableGraph* graph,
                                            size_t start,
                                            size_t end) {
-  if (!graph || graph->edges.find(start) == graph->edges.end())
+  if (!graph || !graph->edges.contains(start))
     return;
   // if "Z" = "YX", mark the vertex between Y and X an ambiguous syllable joint
   auto& y_end_vertices(graph->edges[start]);
@@ -306,7 +308,7 @@ void Syllabifier::CheckOverlappedSpellings(SyllableGraph* graph,
     if (joint >= end)
       break;
     // test X
-    if (graph->edges.find(joint) == graph->edges.end())
+    if (!graph->edges.contains(joint))
       continue;
     auto& x_end_vertices(graph->edges[joint]);
     for (auto& x : x_end_vertices) {

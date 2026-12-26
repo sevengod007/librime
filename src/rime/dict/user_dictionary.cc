@@ -7,21 +7,24 @@
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
+
 #include <boost/algorithm/string.hpp>
+#include <boost/container/small_vector.hpp>
 #include <boost/scope_exit.hpp>
+
+#include <rime/algo/dynamics.h>
+#include <rime/algo/strings.h>
+#include <rime/algo/syllabifier.h>
 #include <rime/common.h>
 #include <rime/context.h>
-#include <rime/language.h>
-#include <rime/schema.h>
-#include <rime/service.h>
-#include <rime/ticket.h>
-#include <rime/algo/dynamics.h>
-#include <rime/algo/syllabifier.h>
-#include <rime/algo/strings.h>
 #include <rime/dict/db.h>
 #include <rime/dict/table.h>
 #include <rime/dict/user_dictionary.h>
 #include <rime/dict/vocabulary.h>
+#include <rime/language.h>
+#include <rime/schema.h>
+#include <rime/service.h>
+#include <rime/ticket.h>
 
 namespace rime {
 
@@ -30,8 +33,10 @@ struct DfsState {
   size_t predict_word_from_depth;
   TickCount present_tick;
   Code code;
-  vector<double> credibility;
-  vector<double> quality_len;
+  // Depth is bounded by the input, but phrase queries cap it at 5 syllables;
+  // 8 keeps the common case inline and spills to the heap beyond that.
+  boost::container::small_vector<double, 8> credibility;
+  boost::container::small_vector<double, 8> quality_len;
   hash_map<int, DictEntryList> query_result;
   an<DbAccessor> accessor;
   string key;

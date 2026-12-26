@@ -7,10 +7,10 @@
 #ifndef RIME_REVERSE_LOOKUP_TRANSLATOR_H_
 #define RIME_REVERSE_LOOKUP_TRANSLATOR_H_
 
-#include <rime/common.h>
-#include <rime/translator.h>
 #include <rime/algo/algebra.h>
 #include <rime/algo/syllabifier.h>
+#include <rime/common.h>
+#include <rime/translator.h>
 
 namespace rime {
 

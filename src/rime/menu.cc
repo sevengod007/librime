@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iterator>
 #include <utf8.h>
+
 #include <rime/filter.h>
 #include <rime/menu.h>
 #include <rime/translation.h>

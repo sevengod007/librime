@@ -288,7 +288,7 @@ typedef struct rime_module_t {
   RimeCustomApi* (*get_api)(void);
 } RimeModule;
 
-RIME_API Bool RimeRegisterModule(RimeModule* module);
+RIME_API Bool RIME_FLAVORED(RimeRegisterModule)(RimeModule* module);
 RIME_API RimeModule* RimeFindModule(const char* module_name);
 
 /*!
@@ -646,7 +646,7 @@ RIME_API RIME_FLAVORED(RimeApi) * RIME_FLAVORED(rime_get_api)(void);
       module.initialize = rime_##name##_initialize;      \
       module.finalize = rime_##name##_finalize;          \
     }                                                    \
-    RimeRegisterModule(&module);                         \
+    RIME_FLAVORED(RimeRegisterModule)(&module);          \
   }
 
 /*!
@@ -664,7 +664,7 @@ RIME_API RIME_FLAVORED(RimeApi) * RIME_FLAVORED(rime_get_api)(void);
       module.finalize = rime_##name##_finalize;                 \
       rime_customize_module_##name(&module);                    \
     }                                                           \
-    RimeRegisterModule(&module);                                \
+    RIME_FLAVORED(RimeRegisterModule)(&module);                 \
   }                                                             \
   static void rime_customize_module_##name(RimeModule* module)
 

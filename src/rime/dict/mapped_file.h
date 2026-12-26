@@ -11,8 +11,9 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstring>
-#include <rime_api.h>
+
 #include <rime/common.h>
+#include <rime_api.h>
 
 namespace rime {
 

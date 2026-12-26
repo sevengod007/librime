@@ -7,7 +7,9 @@
 #include <algorithm>
 #include <atomic>
 #include <utility>
+
 #include <boost/scope_exit.hpp>
+
 #include <rime/candidate.h>
 #include <rime/context.h>
 #include <rime/menu.h>

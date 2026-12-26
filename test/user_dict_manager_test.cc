@@ -1,15 +1,15 @@
 // Copyright RIME Developers
 // Distributed under the BSD License
 #include <gtest/gtest.h>
-#include <algorithm>
-#include <filesystem>
-#include <fstream>
-#include <boost/uuid/uuid_generators.hpp>
-#include <boost/uuid/uuid_io.hpp>
 #include <rime/deployer.h>
 #include <rime/dict/level_db.h>
 #include <rime/dict/user_db.h>
 #include <rime/lever/user_dict_manager.h>
+#include <algorithm>
+#include <boost/uuid/uuid_generators.hpp>
+#include <boost/uuid/uuid_io.hpp>
+#include <filesystem>
+#include <fstream>
 
 namespace fs = std::filesystem;
 using namespace rime;

@@ -14,12 +14,12 @@
 // derive used for T9 encoding. No external schema or user data is required.
 
 #include <gtest/gtest.h>
-#include <rime_api.h>
 #include <rime/dict/dict_compiler.h>
 #include <rime/dict/dictionary.h>
 #include <rime/dict/prism.h>
 #include <rime/dict/table.h>
 #include <rime/key_table.h>
+#include <rime_api.h>
 #include <algorithm>
 #include <fstream>
 #include <iostream>
