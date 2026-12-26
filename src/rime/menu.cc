@@ -5,7 +5,7 @@
 // 2011-05-29 GONG Chen <chen.sst@gmail.com>
 //
 #include <algorithm>
-#include <iterator>
+
 #include <utf8.h>
 
 #include <rime/filter.h>
