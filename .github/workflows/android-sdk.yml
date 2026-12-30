@@ -2,7 +2,7 @@ name: Android SDK
 
 on:
   push:
-    branches: [fx-test]
+    branches: [fx-evo]
   workflow_dispatch:
 
 permissions:
