@@ -3,7 +3,7 @@
   "repository": "https://github.com/SandyYuR/librime",
   "maintenance_branch": "zhongzhou",
   "upstream_repository": "https://github.com/rime/librime",
-  "upstream_commit": "7dc0efbcd7b920affda3f922822dd46cdbdc6b03",
+  "upstream_commit": "5365634b5c127be7eff693669de5c6973df2e575",
   "migration": {
     "prebuilder_commit": "bcfb896fd531caad2e95b8a580b45fb58956f171",
     "core_tree": "e90ec6076ac7177853dc8fac39b2a35b80590ceb",
